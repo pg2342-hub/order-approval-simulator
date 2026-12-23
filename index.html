@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Approval Simulator</title>
+<meta name="description" content="Play a restaurant's nightly ordering on real sales, and see which orders an AI agent could send without a manager's check.">
+<style>
+.head{padding:8px 0 0}
+.head h1{margin:12px 0 10px}
+.head .lead{max-width:40em}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:22px;margin:0;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.point{font-size:17px;max-width:40em;margin:0 0 12px}
+.point b{font-weight:500}
+/* ---- page-specific rules ---- */
+[hidden]{display:none!important}
+.content,.side,.sheet,.res{min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:22px;height:6px;border-radius:3px;background:var(--rule)}
+.dots i.done{background:var(--green)}.dots i.now{background:var(--ink)}
+.desk{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:20px;align-items:start;margin-top:16px}
+.sheet,.res{border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.sheet{background:#fff;box-shadow:0 24px 48px -32px rgb(27 26 23/.35)}
+.res{background:#f7f7f5}
+.top{padding:16px 20px 12px;border-bottom:1px solid var(--rule)}
+.top h2{all:unset;display:block;font:300 24px/1.2 var(--serif)}
+.top p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) 4.2em 6.8em 4.2em 118px;gap:8px;align-items:center;margin:0;padding:8px 20px;border-top:1px solid var(--rule-soft)}
+.rows li:first-child{border-top:0}
+.who b{display:block;font-size:16px;line-height:1.3}
+.st{font-size:12.5px;line-height:1.3;color:var(--green);display:block}
+.look .st{color:var(--ink);font-weight:500}
+.num{font:13px/1.35 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{display:block;font:12px/1.3 var(--sans);color:var(--ink-2)}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--rule);border-radius:999px;background:#fff}
+.look .step{border-color:var(--ink)}
+.step button{all:unset;cursor:pointer;width:36px;height:36px;text-align:center;font-size:18px;border-radius:999px}
+.step button:hover{background:#f7f7f5}
+.step button:focus-visible{outline:2px solid var(--green)}
+.step output{font:500 15px/1 var(--mono);font-variant-numeric:tabular-nums}
+.step output.changed{background:var(--ink);color:var(--paper);border-radius:6px;padding:4px 6px}
+.go-row{padding:14px 20px 16px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{cursor:pointer;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--green);color:#fff;font:500 15px/1 var(--sans)}
+.btn:hover{background:var(--green-deep)}
+.go-row span{font-size:13px;color:var(--ink-2)}
+.fin{padding:18px 20px 20px}
+.fin p{margin:0 0 12px;font-size:17px;max-width:34em}
+.fin ul{list-style:none;margin:0 0 14px;padding:0}
+.fin li{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--rule-soft);margin:0}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
+.score div{padding:14px 12px 14px 16px;min-width:0}
+.score div+div{border-left:1px solid var(--rule-soft)}
+.score b{display:block;font:300 30px/1 var(--serif);font-variant-numeric:tabular-nums}
+.score span{font-size:12.5px;line-height:1.35;color:var(--ink-2);display:block;margin-top:5px}
+.sofar{padding:10px 16px 0;font-size:13px;color:var(--ink-2);border-top:1px solid var(--rule);margin:0}
+.sofar+.score{border-top:0}
+.lt{width:100%;border-collapse:collapse;font-size:14px}
+.lt th{font:400 12px/1.3 var(--sans);color:var(--ink-2);text-align:left;padding:8px 6px}
+.lt td{padding:6px;border-top:1px solid var(--rule-soft);line-height:1.35}
+.lt th:first-child,.lt td:first-child{padding-left:20px}.lt th:last-child,.lt td:last-child{padding-right:16px}
+.lt .r{text-align:right;font-variant-numeric:tabular-nums}
+.lt .bad td{font-weight:500}
+.lt .bad td:first-child::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.facts div{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:16px 18px}
+.facts b{display:block;font:300 34px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.facts span{display:block;font-size:14px;line-height:1.4;color:var(--ink-2);margin-top:4px}
+.mapbox{border:1px solid var(--rule);border-radius:16px;padding:16px 16px 12px;overflow-x:auto}
+.mapbox svg{display:block;width:100%;min-width:620px;height:auto}
+.mapbox text{font:11px var(--mono);fill:var(--ink-2)}
+.cell{fill:#f1f1ee}.go{fill:#8fb09c}.dot{fill:var(--ink)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--ink-2);margin-top:10px}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.lab{font-size:14px;color:var(--ink-2);margin:0 0 8px}
+.pt{width:100%;border-collapse:collapse;font-size:15px}
+.pt th{font:400 13px/1.3 var(--sans);color:var(--ink-2);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}
+.pt td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule-soft)}
+.pt .r{text-align:right;font-variant-numeric:tabular-nums}
+.lim{font-size:15px;max-width:44em}.lim li{margin:6px 0}
+@media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;margin-top:48px;order:2}.desk{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.facts{grid-template-columns:minmax(0,1fr)}
+.rows li{grid-template-columns:3.6em 1fr 4em;padding:12px 16px;gap:8px 12px}
+.who{grid-column:1/3}.step{grid-column:3/5;grid-row:1;width:118px;justify-self:end}.rows li{grid-template-columns:4.5em 1fr 4em 40px}
+.dots{margin-left:0}.dots i{width:18px}.top,.go-row,.fin{padding-left:16px;padding-right:16px}.score b{font-size:25px}.pt{font-size:14px}.pt td,.pt th{padding-right:6px}}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/order-approval-simulator">Code on GitHub</a></header><!-- /demo-chrome -->
+
+<main>
+<div class="head">
+<h1>Order Approval Simulator</h1>
+<p class="lead">Play the manager for a week. Each night an ordering agent suggests tomorrow's order for seven ingredients. Approve it or change it, then see what guests really ordered, what ran out and what got thrown away.</p>
+</div>
+
+<div class="bar">
+ <div class="seg" id="weeks" role="radiogroup" aria-label="Which week">
+  <button type="button" role="radio" aria-checked="true" data-w="ordinary">Ordinary week</button>
+  <button type="button" role="radio" aria-checked="false" data-w="easter">Easter week</button>
+  <button type="button" role="radio" aria-checked="false" data-w="rough">Rough week</button>
+  <button type="button" role="radio" aria-checked="false" data-w="any">Random week</button>
+ </div>
+ <div class="dots" id="dots" aria-hidden="true"></div>
+</div>
+<section class="desk" aria-label="Play a week">
+ <div class="sheet">
+  <div id="sheet">
+   <div class="top"><h2 id="stitle"></h2><p id="ssub"></p></div>
+   <ul class="rows" id="rows"></ul>
+   <div class="go-row"><button type="button" class="btn" id="send">Send as suggested</button><span>Portions, ordered by the case.</span></div>
+  </div>
+  <div id="final" hidden>
+   <div class="top"><h2>Your week is done</h2><p id="falone"></p></div>
+   <div class="fin"><p id="ftext"></p><ul id="fitems"></ul><button type="button" class="btn" id="again">Play this week again</button></div>
+  </div>
+ </div>
+ <div class="res" aria-live="polite">
+  <div class="top"><h2 id="ltitle"></h2><p id="lsub"></p></div>
+  <table class="lt"><thead><tr><th>Item</th><th class="r">Sold</th><th>Result</th><th class="r">Lost</th></tr></thead><tbody id="lrows"></tbody></table>
+  <p class="sofar" id="sofar"></p>
+  <div class="score"><div><b id="c-you"></b><span>lost on your orders</span></div><div><b id="c-agent"></b><span>if every suggestion went out</span></div><div><b id="c-par"></b><span>on fixed weekday pars</span></div></div>
+ </div>
+</section>
+
+<div class="layout">
+<div class="content">
+ <h2 id="alone">Which orders could go out alone</h2>
+ <p class="point">Checking seven orders every night is work, and most suggestions are fine. Here an item goes out alone only when its last 28 orders are clean enough, no holiday is next to tomorrow, and the forecast is close to a normal day for that weekday. A <b>bad order</b> is one that cost the kitchen more than $25 the next day in sell-outs and waste.</p>
+ <p class="lab" id="slab">Bad orders allowed in an item's last 28</p>
+ <div class="seg strict" role="radiogroup" aria-labelledby="slab">
+  <button type="button" role="radio" aria-checked="true" data-k="0">None</button>
+  <button type="button" role="radio" aria-checked="false" data-k="1">1</button>
+  <button type="button" role="radio" aria-checked="false" data-k="2">2</button>
+  <button type="button" role="radio" aria-checked="false" data-k="28">Any number</button>
+ </div>
+ <div class="facts"><div><b id="m-alone"></b><span id="m-alone-t"></span></div><div><b id="m-bad"></b><span id="m-bad-t"></span></div><div><b id="m-look"></b><span id="m-look-t"></span></div></div>
+ <div class="mapbox"><svg id="map" role="img" aria-label="For each item and week of 2015, the share of orders that could go out alone, with a dot where one of them went badly"></svg></div>
+ <div class="keys"><span><i style="background:#8fb09c"></i>Share of the week's orders sent alone</span><span><i style="background:#f1f1ee"></i>Held for the manager</span><span><i style="background:var(--ink);border-radius:50%"></i>One sent alone went badly</span></div>
+ <p class="note">The setting also changes the labels on the order sheet above. A held order still goes out as the agent wrote it in this count, because the data cannot say what a manager would have changed. The gap shows where a manager's time is best spent, and it says nothing about how many bad orders they would catch.</p>
+
+ <h2 id="pars">Where the forecast beats fixed pars</h2>
+ <p class="point">Over ten months the agent's orders lost <b>$6,651</b> to sell-outs and waste, against <b>$8,225</b> on fixed weekday pars, which is 19% less. All of that gain is in chicken, koefte and steak. The other four items came out about even, so they can stay on the kitchen's own pars at first.</p>
+ <div class="scroll"><table class="pt"><thead><tr><th>Item</th><th class="r">Portions sold</th><th class="r">Lost on pars</th><th class="r">Lost on agent</th><th class="r">Difference</th></tr></thead><tbody id="ptable"></tbody></table></div>
+ <p class="note">Around public holidays the agent did no better than the pars ($1,208 lost against $1,178 on 196 orders), which is why those nights are always held.</p>
+
+ <h2 id="held">What changes the answer</h2>
+ <ul class="lim">
+  <li><b>Weather did not help.</b> Adding temperature, rain and sunshine left the forecast error at 25.9% of portions sold, the same as without them, so the agent does not use them. Copying the same day last week misses by 34.7%.</li>
+  <li><b>Shelf life matters most.</b> If everything had to be used the day it arrived, losses would be about six times higher and the agent's lead over pars would shrink to 9%.</li>
+  <li><b>Guests who switch dishes.</b> If half the guests who miss out order something else, the lead is 17%.</li>
+  <li><b>Sales are not quite demand.</b> The data records what sold, so a day when the real restaurant ran out looks quieter than it was.</li>
+  <li><b>A different line for a bad order.</b> At $15, orders sent alone go badly 4.1 times in 100 against 6.4 for held ones. At $40 it is 1.1 against 1.4, too close to call.</li>
+ </ul>
+
+ <h2 id="how">How it works</h2>
+ <ul class="lim">
+  <li>The agent is a sales forecast plus an ordering rule, all in plain code. No language model is involved.</li>
+  <li>Each forecast uses only earlier days: the item's last 28 days, its last four same weekdays, the day of the week and the holiday calendar.</li>
+  <li>The order fills the shelf up to the forecast plus a cushion. The cushion for each item was chosen on March to December 2014 and then left alone.</li>
+  <li>The fixed pars got the same treatment: each weekday's average over its last eight, plus a cushion chosen on 2014, reset every eight weeks.</li>
+  <li>Every result on this page comes from January 2 to November 7, 2015: 310 open days and 2,170 orders.</li>
+ </ul>
+</div>
+<aside class="side" aria-label="About this build">
+ <nav aria-label="On this page"><a href="#alone">Which orders could go alone</a><a href="#pars">Where the forecast beats pars</a><a href="#held">What changes the answer</a><a href="#how">How it works</a></nav>
+ <div><h3>Data</h3><p>Real daily sales of seven ingredients at one restaurant in Stuttgart, Germany, from <a href="https://doi.org/10.17632/7s3ys9ntnz.1">Taigel and Meller, 2020</a> (CC BY 4.0), read from the <a href="https://github.com/opimwue/ddop">ddop</a> copy.</p><p style="margin-top:8px">Food costs, margins, shelf lives, case sizes and a delivery every morning are my assumptions. The house pars are a stand-in, since the restaurant's own orders are not in the data.</p></div>
+ <div><h3>Run it yourself</h3><p>Node 20 or later, nothing to install.</p><pre>node scripts/report.js
+node --test tests/*.test.js</pre></div>
+</aside>
+</div>
+</main>
+<script src="engine.js"></script><script src="app.js"></script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/order-approval-simulator">github.com/pg2342-hub/order-approval-simulator</a></footer><!-- /demo-chrome -->
+</body></html>
