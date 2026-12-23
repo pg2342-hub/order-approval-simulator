@@ -1,0 +1,284 @@
+{
+ "test": {
+  "from": "2015-01-02",
+  "to": "2015-11-07",
+  "days": 310,
+  "orders": 2170
+ },
+ "tuned_on": {
+  "from": "2014-03-01",
+  "to": "2014-12-31"
+ },
+ "bad_night_dollars": 25,
+ "forecast_error_pct": {
+  "agent": 25.9,
+  "with_weather": 25.9,
+  "same_day_last_week": 34.7
+ },
+ "cost": {
+  "agent": 6651,
+  "pars": 8225,
+  "saved": 19
+ },
+ "items": [
+  {
+   "key": "calamari",
+   "name": "Calamari",
+   "sold": 1165,
+   "agent": {
+    "cost": 947,
+    "short": 69,
+    "binned": 212,
+    "bad": 1
+   },
+   "pars": {
+    "cost": 954,
+    "short": 84,
+    "binned": 192,
+    "bad": 2
+   }
+  },
+  {
+   "key": "fish",
+   "name": "Fish",
+   "sold": 1357,
+   "agent": {
+    "cost": 1326,
+    "short": 166,
+    "binned": 124,
+    "bad": 9
+   },
+   "pars": {
+    "cost": 1355,
+    "short": 155,
+    "binned": 145,
+    "bad": 8
+   }
+  },
+  {
+   "key": "shrimp",
+   "name": "Shrimp",
+   "sold": 3286,
+   "agent": {
+    "cost": 1423,
+    "short": 203,
+    "binned": 102,
+    "bad": 16
+   },
+   "pars": {
+    "cost": 1366,
+    "short": 150,
+    "binned": 154,
+    "bad": 14
+   }
+  },
+  {
+   "key": "chicken",
+   "name": "Chicken",
+   "sold": 9731,
+   "agent": {
+    "cost": 641,
+    "short": 125,
+    "binned": 39,
+    "bad": 8
+   },
+   "pars": {
+    "cost": 837,
+    "short": 170,
+    "binned": 36,
+    "bad": 11
+   }
+  },
+  {
+   "key": "koefte",
+   "name": "Koefte",
+   "sold": 6713,
+   "agent": {
+    "cost": 1143,
+    "short": 100,
+    "binned": 277,
+    "bad": 14
+   },
+   "pars": {
+    "cost": 1867,
+    "short": 132,
+    "binned": 509,
+    "bad": 24
+   }
+  },
+  {
+   "key": "lamb",
+   "name": "Lamb",
+   "sold": 10580,
+   "agent": {
+    "cost": 464,
+    "short": 36,
+    "binned": 81,
+    "bad": 6
+   },
+   "pars": {
+    "cost": 466,
+    "short": 28,
+    "binned": 93,
+    "bad": 6
+   }
+  },
+  {
+   "key": "steak",
+   "name": "Steak",
+   "sold": 6467,
+   "agent": {
+    "cost": 709,
+    "short": 56,
+    "binned": 89,
+    "bad": 12
+   },
+   "pars": {
+    "cost": 1381,
+    "short": 58,
+    "binned": 236,
+    "bad": 21
+   }
+  }
+ ],
+ "alone": {
+  "15": {
+   "0": {
+    "alone": 369,
+    "aloneBad": 15,
+    "held": 1801,
+    "heldBad": 116
+   },
+   "1": {
+    "alone": 1026,
+    "aloneBad": 38,
+    "held": 1144,
+    "heldBad": 93
+   },
+   "2": {
+    "alone": 1377,
+    "aloneBad": 62,
+    "held": 793,
+    "heldBad": 69
+   },
+   "3": {
+    "alone": 1613,
+    "aloneBad": 82,
+    "held": 557,
+    "heldBad": 49
+   },
+   "28": {
+    "alone": 1834,
+    "aloneBad": 95,
+    "held": 336,
+    "heldBad": 36
+   }
+  },
+  "25": {
+   "0": {
+    "alone": 758,
+    "aloneBad": 15,
+    "held": 1412,
+    "heldBad": 51
+   },
+   "1": {
+    "alone": 1381,
+    "aloneBad": 37,
+    "held": 789,
+    "heldBad": 29
+   },
+   "2": {
+    "alone": 1736,
+    "aloneBad": 45,
+    "held": 434,
+    "heldBad": 21
+   },
+   "3": {
+    "alone": 1807,
+    "aloneBad": 48,
+    "held": 363,
+    "heldBad": 18
+   },
+   "28": {
+    "alone": 1834,
+    "aloneBad": 49,
+    "held": 336,
+    "heldBad": 17
+   }
+  },
+  "40": {
+   "0": {
+    "alone": 1237,
+    "aloneBad": 14,
+    "held": 933,
+    "heldBad": 13
+   },
+   "1": {
+    "alone": 1769,
+    "aloneBad": 19,
+    "held": 401,
+    "heldBad": 8
+   },
+   "2": {
+    "alone": 1834,
+    "aloneBad": 19,
+    "held": 336,
+    "heldBad": 8
+   },
+   "3": {
+    "alone": 1834,
+    "aloneBad": 19,
+    "held": 336,
+    "heldBad": 8
+   },
+   "28": {
+    "alone": 1834,
+    "aloneBad": 19,
+    "held": 336,
+    "heldBad": 8
+   }
+  }
+ },
+ "by_day_type": [
+  {
+   "kind": "usual",
+   "orders": 1834,
+   "agent": 4899,
+   "pars": 6357
+  },
+  {
+   "kind": "holiday",
+   "orders": 196,
+   "agent": 1208,
+   "pars": 1178
+  },
+  {
+   "kind": "size",
+   "orders": 140,
+   "agent": 544,
+   "pars": 691
+  }
+ ],
+ "what_if": {
+  "half_of_guests_switch": {
+   "agent": 4693,
+   "pars": 5637,
+   "saved": 17
+  },
+  "everything_keeps_two_days": {
+   "agent": 9805,
+   "pars": 12343,
+   "saved": 21
+  },
+  "everything_keeps_one_day": {
+   "agent": 42730,
+   "pars": 46790,
+   "saved": 9
+  },
+  "single_portion_packs": {
+   "agent": 6383,
+   "pars": 8180,
+   "saved": 22
+  }
+ }
+}

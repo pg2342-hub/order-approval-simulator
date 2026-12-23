@@ -1,0 +1,9 @@
+[
+  {"key": "calamari", "name": "Calamari", "food": 3.0, "margin": 4.5, "life": 2, "pack": 5},
+  {"key": "fish", "name": "Fish", "food": 4.0, "margin": 5.0, "life": 2, "pack": 5},
+  {"key": "shrimp", "name": "Shrimp", "food": 4.0, "margin": 5.0, "life": 2, "pack": 5},
+  {"key": "chicken", "name": "Chicken", "food": 2.0, "margin": 4.5, "life": 3, "pack": 10},
+  {"key": "koefte", "name": "Koefte", "food": 2.5, "margin": 4.5, "life": 2, "pack": 10},
+  {"key": "lamb", "name": "Lamb", "food": 3.5, "margin": 5.0, "life": 3, "pack": 10},
+  {"key": "steak", "name": "Steak", "food": 4.5, "margin": 5.5, "life": 3, "pack": 10}
+]
