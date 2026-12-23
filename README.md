@@ -9,7 +9,7 @@ Play a restaurant manager for a week. Each night an ordering agent suggests tomo
 All results are from 310 open days in 2015. Settings were chosen on March to December 2014.
 
 - **Which orders can go alone.** If an item needs 28 clean orders in a row, a normal forecast and no holiday next to tomorrow, 758 of 2,170 orders (35%) go out alone. 2.0 in every 100 of those cost the kitchen more than $25 the next day, against 3.6 in every 100 held back.
-- **The kind of night matters more than a spotless record.** Ignoring the record and holding only holidays and unusual forecasts sends 85% alone at 2.7 bad orders per 100, against 5.1 per 100 held. That leaves the manager about one order a night to check.
+- **The kind of night matters at least as much as the record.** Ignoring the record and holding only holidays and unusual forecasts sends 85% alone at 2.7 bad orders per 100, against 5.1 per 100 held. That leaves the manager about one order a night to check.
 - **Where the forecast helps.** The agent's orders lost 19% less to sell-outs and waste than fixed weekday pars, all of it in chicken, koefte and steak. The other four items were about even, and around public holidays the agent did no better than the pars.
 - **Weather added nothing** to a forecast that already knew the weekday and recent sales.
 
