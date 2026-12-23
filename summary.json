@@ -141,6 +141,48 @@
    }
   }
  ],
+ "pars_reset": {
+  "every_28_open_days": {
+   "pars": 7607,
+   "saved": 13,
+   "items": [
+    909,
+    1363,
+    1247,
+    792,
+    1834,
+    401,
+    1062
+   ]
+  },
+  "every_7_open_days": {
+   "pars": 7407,
+   "saved": 10,
+   "items": [
+    887,
+    1294,
+    1304,
+    738,
+    1583,
+    360,
+    1242
+   ]
+  }
+ },
+ "normal_nights": {
+  "all_items": {
+   "clean": 758,
+   "cleanBad": 15,
+   "other": 1076,
+   "otherBad": 34
+  },
+  "without_calamari": {
+   "clean": 542,
+   "cleanBad": 15,
+   "other": 1058,
+   "otherBad": 34
+  }
+ },
  "alone": {
   "15": {
    "0": {
