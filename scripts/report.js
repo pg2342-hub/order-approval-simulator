@@ -66,6 +66,29 @@ const W = forecastAll(open, items.length, { weather: true });
 const sold = items.map((_, i) => open.filter(inTest).reduce((s, d) => s + d.sold[i], 0));
 const wape = (f) => round((mae(f).reduce((s, v) => s + v, 0) * days) / sold.reduce((s, v) => s + v, 0) * 100, 1);
 
+// The same pars, kept fresher. Cushions are tuned again on 2014 for each reset.
+const fresher = (every) => {
+  const make = (c, q) => S.parTargets(c, q, every);
+  const T = make(ctx, S.tune(ctx, make, S.CUSHIONS));
+  const cost = items.map((_, i) => sum(S.runItem(open, T, i, [TUNE[0], TEST[1]]), "cost"));
+  const all = cost.reduce((s, v) => s + v, 0);
+  return { pars: round(all), saved: round((1 - both(base).agent / all) * 100), items: cost.map((v) => round(v)) };
+};
+// On normal nights only: does a clean record tell good orders from bad ones?
+const recordOnly = (skip) => {
+  const o = { clean: 0, cleanBad: 0, other: 0, otherBad: 0 };
+  base.agent.forEach((rows, i) => {
+    if (items[i].key === skip) return;
+    rows.forEach((r, j) => {
+      if (!inTest(r) || unusual(r.t, i)) return;
+      const k = rows.slice(j - LOOKBACK, j).some((x) => x.cost > BAD) ? "other" : "clean";
+      o[k]++;
+      if (r.cost > BAD) o[k + "Bad"]++;
+    });
+  });
+  return o;
+};
+
 const summary = {
   test: { from: TEST[0], to: "2015-11-07", days, orders: days * items.length },
   tuned_on: { from: TUNE[0], to: "2014-12-31" },
@@ -73,6 +96,8 @@ const summary = {
   forecast_error_pct: { agent: wape((t) => F[t]), with_weather: wape((t) => W[t]), same_day_last_week: wape((t) => { const w = Date.parse(open[t].date) - 7 * DAY; return (open.find((d) => Date.parse(d.date) === w) || open[t - 7]).sold; }) },
   cost: both(base),
   items: perItem,
+  pars_reset: { every_28_open_days: fresher(28), every_7_open_days: fresher(7) },
+  normal_nights: { all_items: recordOnly(), without_calamari: recordOnly("calamari") },
   alone: { 15: {}, 25: {}, 40: {} },
   by_day_type: ["usual", "holiday", "size"].map((kind) => {
     const pick = (runs) => runs.reduce((s, rows, i) => s + rows.filter((r) => inTest(r) && (unusual(r.t, i) || "usual") === kind).reduce((a, r) => a + r.cost, 0), 0);

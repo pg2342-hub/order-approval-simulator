@@ -2,16 +2,16 @@
 
 **Demo page:** https://pranavgudise.dev/order-approval-simulator/
 
-Play a restaurant manager for a week. Each night an ordering agent suggests tomorrow's order for seven ingredients; you approve it or change it, then see what guests really ordered, what ran out and what was thrown away. Under the game, a season map shows which of those orders could have gone out without a manager's check.
+Play a restaurant manager for a week. Each night an ordering agent suggests tomorrow's order for seven ingredients; you approve it or change it, then see what guests really ordered, what ran out, and what was thrown away. Under the game, a season map shows which of those orders could have gone out without a manager's check.
 
 ## What it found
 
-All results are from 310 open days in 2015. Settings were chosen on March to December 2014.
+All results are from 310 open days in 2015. Each item's cushion was chosen on March to December 2014. The $25 line, the 28 orders, and the 25% band around a normal day were set by hand.
 
 - **Which orders can go alone.** If an item needs 28 clean orders in a row, a normal forecast and no holiday next to tomorrow, 758 of 2,170 orders (35%) go out alone. 2.0 in every 100 of those cost the kitchen more than $25 the next day, against 3.6 in every 100 held back.
-- **The kind of night matters at least as much as the record.** Ignoring the record and holding only holidays and unusual forecasts sends 85% alone at 2.7 bad orders per 100, against 5.1 per 100 held. That leaves the manager about one order a night to check.
-- **Where the forecast helps.** The agent's orders lost 19% less to sell-outs and waste than fixed weekday pars, all of it in chicken, koefte and steak. The other four items were about even, and around public holidays the agent did no better than the pars.
-- **Weather added nothing** to a forecast that already knew the weekday and recent sales.
+- **The kind of night was a better guide than the record.** On normal nights, orders with a clean record went badly 2.0 times in 100 against 3.2 for the rest, and without calamari, which sells too little to lose $25 often, that is 2.8 against 3.2. A real rule needs a dollar line for each item. Ignoring the record and holding only holidays and unusual forecasts sends 85% alone at 2.7 bad orders per 100, against 5.1 per 100 held. That leaves the manager about one order a night to check on average.
+- **Where the forecast helps.** The agent's orders lost 19% less to sell-outs and waste than weekday pars reset every eight weeks, and 10% less than pars reset every week. Either way the gain is in chicken, koefte, and steak. The other four items were about even or slightly better on pars, and around public holidays the agent did no better than the pars.
+- **Weather added nothing at this restaurant** to a forecast that already knew the weekday and recent sales.
 
 ## Data and assumptions
 

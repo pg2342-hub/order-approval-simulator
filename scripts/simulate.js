@@ -32,12 +32,12 @@ function agentTargets({ open, F }, q) {
 }
 
 // House pars: one number per item per weekday, the last 8 same weekdays plus a cushion,
-// reset every 8 weeks, which is how many kitchens keep them.
-function parTargets({ open }, cushion) {
+// reset every 8 weeks (56 open days) unless told otherwise.
+function parTargets({ open }, cushion, every = 56) {
   let pars = null;
   return open.map((d, t) => {
     if (t < 60) return null;
-    if (!pars || (t - 60) % 56 === 0) {
+    if (!pars || (t - 60) % every === 0) {
       pars = [0, 1, 2, 3, 4, 5, 6].map((w) => {
         const same = open.slice(0, t).filter((r) => r.dow === w).slice(-8);
         return items.map((_, i) => mean(same.map((r) => r.sold[i])));

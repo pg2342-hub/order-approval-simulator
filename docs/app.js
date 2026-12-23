@@ -55,6 +55,10 @@ function send() {
   G.n++;
   draft();
   render();
+  // On a phone the button sits below the sheet, so bring the next one into view.
+  const next = G.n > 6 ? $("final") : $("sheet");
+  if (next.getBoundingClientRect().top < 0) next.scrollIntoView({ block: "start" });
+  if (G.n > 6) $("again").focus({ preventScroll: true });
 }
 
 function render() {
@@ -115,7 +119,7 @@ function finish() {
     const d = days[G.k0 + j];
     if (check(d, i).alone) { alone++; if (d.agentCost[i] > D.bad) bad++; }
   });
-  $("falone").textContent = alone ? `${alone} of the 49 orders could have gone out without you at this setting. In the season run, ${bad === 0 ? "none of them" : bad} went badly.` : "None of the 49 orders could have gone out without you at this setting.";
+  $("falone").textContent = alone ? `${alone} of the 49 orders could have gone out without you at this setting. On the agent's own orders, ${bad === 0 ? "none" : bad} of those went badly.` : "None of the 49 orders could have gone out without you at this setting.";
 }
 
 function map() {
@@ -163,11 +167,26 @@ function map() {
 }
 
 function table(s) {
-  $("ptable").innerHTML = s.items.map((r) => `<tr><td>${r.name}</td><td class="r">${r.sold.toLocaleString("en-US")}</td><td class="r">${money(r.pars.cost)}</td><td class="r">${money(r.agent.cost)}</td><td class="r">${r.pars.cost - r.agent.cost > 50 ? "<b>" + money(r.pars.cost - r.agent.cost) + " less</b>" : Math.abs(r.pars.cost - r.agent.cost) < 60 ? "about even" : money(r.agent.cost - r.pars.cost) + " more"}</td></tr>`).join("");
+  $("ptable").innerHTML = s.items.map((r) => `<tr><td>${r.name}</td><td class="r sold">${r.sold.toLocaleString("en-US")}</td><td class="r">${money(r.pars.cost)}</td><td class="r">${money(r.agent.cost)}</td><td class="r">${r.pars.cost - r.agent.cost > 50 ? "<b>" + money(r.pars.cost - r.agent.cost) + " less</b>" : Math.abs(r.pars.cost - r.agent.cost) <= 50 ? "about even" : money(r.agent.cost - r.pars.cost) + " more"}</td></tr>`).join("");
 }
 
 function choose(group, btn) {
   group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b === btn)));
+}
+// Arrow keys move within a button group, as they do for radio buttons.
+function roving(group) {
+  const all = [...group.querySelectorAll("button")];
+  const tabs = () => all.forEach((b) => (b.tabIndex = b.getAttribute("aria-checked") === "true" ? 0 : -1));
+  group.addEventListener("click", tabs);
+  group.addEventListener("keydown", (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = all[(all.indexOf(e.target) + step + all.length) % all.length];
+    next.click();
+    next.focus();
+  });
+  tabs();
 }
 $("rows").addEventListener("click", (e) => {
   const b = e.target.closest("button");
@@ -200,6 +219,7 @@ document.querySelectorAll(".strict").forEach((s) => s.addEventListener("click", 
   render();
   if (G.n <= 6) { G.order = keep; marks(); }
 }));
+document.querySelectorAll(".seg").forEach(roving);
 Promise.all([fetch("data.json").then((r) => r.json()), fetch("summary.json").then((r) => r.json())]).then(([d, s]) => {
   D = d; items = d.items; days = d.days;
   start(WEEKS.ordinary);
